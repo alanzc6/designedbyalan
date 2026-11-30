@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>designed by alan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident visual designer; the 2026 portfolio deck, made scrollable.
+   IDEA: the Figma deck itself: cream pages, orange section heads, dark divider slides.
+   PICTURE: Alan's own mockups at full bleed, one per beat of each case study.
+   COLOUR: cream #f5ebd7 ground, charcoal #333 dividers, signal orange #e85b31 accents; each project's palette in its swatches.
+   TYPE: Inter Tight, tight tracking, big lowercase wordmark. LAYOUT: deck order: cover, about, index, three case studies, thank you. */
+:root{color-scheme:light;--bg:#f5ebd7;--ink:#333;--soft:#5a5550;--or:#e85b31;--dark:#333;--line:rgba(51,51,51,.18)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,20px)}
+.band{padding-block:clamp(48px,7vw,110px)}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h3{font-size:clamp(24px,2.6vw,34px);color:var(--or)}
+h4{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--or)}
+p{margin:0 0 18px;max-width:62ch}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--or)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(245,235,215,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.mark{font-weight:700;font-size:20px;letter-spacing:-.04em;text-decoration:none}
+.mark b{color:var(--or);font-weight:700}
+.links{display:flex;align-items:center;gap:clamp(12px,3vw,32px);font-size:15px;font-weight:500}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover,.links a:focus-visible{color:var(--or)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end;padding-top:clamp(40px,7vw,100px)}
+.word{font-size:clamp(72px,8.6vw,150px);font-weight:700;letter-spacing:-.065em;line-height:.86}
+.word span{color:var(--or)}
+.year{margin-top:28px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:28px;align-items:start}
+.quote{font-size:clamp(30px,3.4vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1.08;margin:0 0 24px;position:relative}
+.quote q{quotes:"\201C" "\201D"}
+.quote q::before,.quote q::after{color:var(--or);font-size:1.3em;line-height:0}
+.portrait{border-radius:18px;overflow:hidden;aspect-ratio:549/806;background:#ddd}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(40px,6vw,80px);padding-top:28px;border-top:1px solid var(--line)}
+.facts p{font-size:15px;margin:6px 0 0}
+
+/* index */
+.index{background:var(--dark);color:#f5ebd7}
+
+/* project */
+.cover{position:relative}
+.cover img{width:100%;aspect-ratio:1920/880;object-fit:cover}
+.ptitle{padding-top:28px}
+.ptitle h2{font-size:clamp(44px,7vw,96px);color:var(--or);font-weight:500;letter-spacing:-.035em}
+.meta{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:16px;padding-top:10px;border-top:2px solid var(--or);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.meta span:last-child{margin-left:auto}
+.split{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,5vw,72px);align-items:center}
+.split.top{align-items:start}
+.split .media img{width:100%;border-radius:4px}
+.copy h3{margin-bottom:22px}
+.copy h4{margin-top:4px}
+.role{margin-top:30px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;line-height:1.7}
+.steps{display:grid;gap:18px;margin-top:22px}
+.steps p{margin:0;font-size:15px}
+.logo{display:grid;place-items:center;padding:clamp(40px,6vw,90px) 0}
+.logo img{width:min(760px,90%)}
+.attrs{background:var(--or);color:#fff}
+.attrs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;padding-block:28px}
+.attrs b{display:block;font-weight:600;margin-bottom:2px}
+.attrs span{font-size:14px;opacity:.92}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.spec .fname{font-size:clamp(28px,3vw,40px);color:var(--or);font-weight:500;letter-spacing:-.02em;margin-bottom:10px}
+.spec .glyphs{font-size:clamp(14px,1.6vw,20px);letter-spacing:.18em;line-height:1.6;overflow-wrap:anywhere}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.sw{aspect-ratio:1/1.05;padding:14px;font-size:12px;line-height:1.5;display:flex;flex-direction:column}
+.sw b{font-size:14px;margin-bottom:4px}
+.sw.light{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gallery{display:grid;gap:clamp(10px,1.4vw,18px)}
+.gallery img{width:100%;border-radius:4px}
+.contact{display:grid;grid-template-columns:repeat(3,max-content);gap:12px clamp(28px,6vw,90px);font-size:16px}
+.contact .lbl{display:block;margin-bottom:4px;font-size:12px}
+.contact a{text-decoration:none}.contact a:hover{color:var(--or)}
+footer{background:var(--dark);color:#f5ebd7}
+footer .wrap{padding-block:clamp(32px,4vw,52px) 20px}
+.fine{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(28px,4vw,48px);padding-top:18px;border-top:1px solid #4a4a4a;font-size:13px;color:#a59f95}
+.fine a{text-decoration:none;padding:6px 0}.fine a:hover{color:var(--or)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal{transition-delay:var(--d,0s)}
+.reveal.pop{transform:scale(.85) rotate(-8deg)}
+.reveal.slide-r{transform:translateX(48px)}
+.reveal.pop.in,.reveal.slide-r.in{transform:none}
+.thumb.reveal{transform:translateY(40px)}
+.thumb.reveal.in{transform:none}
+.thumb.reveal.in img{transition:transform .6s ease}
+.reveal.from-l{transform:translateX(-48px)}
+.reveal.from-l.in{transform:none}
+.reveal.zoom{transform:scale(.8);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.reveal.zoom.in{transform:none}
+.reveal.rise{transform:translateY(60px)}
+.reveal.rise.in{transform:none}
+.reveal.wipe{opacity:1;transform:none}
+.wipe>img{clip-path:inset(0 0 0 100%);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) var(--d,0s)}
+.wipe.in>img{clip-path:inset(0)}
+.cover{overflow:hidden}
+.reveal.kb{opacity:1;transform:none}
+.kb img{transform:scale(1.12);transition:transform 1.8s cubic-bezier(.2,.8,.2,1)}
+.kb.in img{transform:none}
+.meta.drawline{border-top-color:transparent;position:relative}
+.meta.drawline::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--or);transition:width 1.1s cubic-bezier(.7,0,.2,1) .3s}
+.meta.drawline.in::before{width:100%}
+.next b{transition:transform .4s ease}.next:hover b{transform:translateX(10px)}
+@media(prefers-reduced-motion:reduce){.reveal.from-l,.reveal.zoom,.reveal.rise{transform:none}.wipe>img{clip-path:none}.kb img{transform:none}.meta.drawline::before{width:100%;transition:none}}
+
+@media(prefers-reduced-motion:reduce){.reveal.pop,.reveal.slide-r,.thumb.reveal{transform:none}}
+.links a.on{color:var(--or)}
+.ptitle-h{font-size:clamp(26px,2.6vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.sub{margin-top:20px;font-size:18px;color:var(--soft)}
+.cards{display:grid;gap:clamp(28px,4vw,56px);margin-top:clamp(36px,5vw,64px)}
+.card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:end;text-decoration:none;padding-bottom:clamp(28px,4vw,56px);border-bottom:2px solid var(--or)}
+.card .im{overflow:hidden;border-radius:6px}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s ease}
+.card:hover img{transform:scale(1.03)}
+.card .n{font-size:13px;color:var(--soft)}
+.card h2{font-size:clamp(32px,4vw,56px);font-weight:500;letter-spacing:-.03em;margin:6px 0 10px}
+.card:hover h2{color:var(--or)}
+.card .go{display:inline-block;margin-top:14px;font-weight:600;color:var(--or)}
+.crumb{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:500;padding-block:18px}
+.crumb a{text-decoration:none;padding:10px 0}.crumb a:hover{color:var(--or)}
+.next{background:var(--or);color:#fff;text-decoration:none;display:block}
+.next .wrap{padding-block:clamp(40px,6vw,80px)}
+.next span{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.next b{display:block;font-size:clamp(36px,6vw,80px);font-weight:500;letter-spacing:-.035em;line-height:1}
+.next:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
+[hidden]{display:none!important}
+@media(max-width:700px){.card{grid-template-columns:1fr}}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.thumb{text-decoration:none;display:block}
+.thumb .im{overflow:hidden;border-radius:8px;aspect-ratio:1/1;background:#222}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .3s}
+.thumb:hover img,.thumb:focus-visible img{transform:scale(1.05)}
+.thumb .tt{display:flex;flex-direction:column;gap:4px;padding:16px 0 14px;border-bottom:2px solid var(--or)}
+.thumb .tt span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.thumb .tt b{font-size:clamp(18px,1.7vw,24px);font-weight:500;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thumb:hover b{color:var(--or)}
+@media(max-width:800px){.thumbs{grid-template-columns:1fr}.thumb .im{aspect-ratio:16/10}}
+.more{display:inline-block;font-weight:600;color:var(--or);text-decoration:none;padding:10px 0}
+.more:hover{text-decoration:underline}
+.home-work{padding-bottom:clamp(56px,8vw,120px)}
+.home-work{padding-top:clamp(40px,6vw,90px)}
+.home-head{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
+.home-head p{margin:0;max-width:44ch;font-size:clamp(16px,1.4vw,19px)}
+.home-work .thumbs{gap:clamp(18px,2.4vw,36px)}
+.home-work .thumb .tt b{font-size:clamp(18px,1.8vw,24px)}
+.about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);margin-top:clamp(32px,4vw,56px);align-items:start}
+.about-grid .portrait{aspect-ratio:549/806}
+.lead{font-size:clamp(18px,1.6vw,21px)}
+.about-grid .facts{margin-top:32px}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}.about-grid .facts{grid-template-columns:1fr}}
+.contact-grid{display:grid;gap:clamp(20px,3vw,32px);max-width:880px;margin:clamp(20px,3vw,32px) auto 0}
+.contact-grid .lead{text-wrap:balance;text-align:center;margin:0 auto;max-width:68ch;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
+.cinfo{display:grid;gap:18px;margin-top:28px}
+.cinfo .lbl{display:block;margin-bottom:2px;font-size:12px}
+.cinfo a{text-decoration:none;font-size:18px}.cinfo a:hover{color:var(--or)}
+.cform{display:grid;gap:18px;background:#fbf5ea;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,3vw,36px)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cform label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.opt{font-weight:400;color:var(--soft)}
+.cform input:not([type=checkbox]),.cform textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:1px solid rgba(51,51,51,.25);border-radius:8px;padding:12px 14px;min-height:46px;width:100%}
+.cform textarea{resize:vertical}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--or);outline-offset:0;border-color:transparent}
+.cform .bad{border-color:var(--or)!important;background:#fff4ef!important}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block;font-weight:500}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 16px;border:1px solid rgba(51,51,51,.25);border-radius:999px;cursor:pointer;background:#fff;min-height:44px}
+.chips input:checked+span{background:var(--or);border-color:var(--or);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--or);outline-offset:2px}
+.cform button{justify-self:start;font:inherit;font-weight:600;font-size:16px;color:#fff;background:var(--or);border:0;border-radius:999px;padding:14px 28px;min-height:48px;cursor:pointer}
+.cform button:hover{background:#d14b23}
+.err{margin:0;color:#c2401a;font-size:14px;min-height:0}
+.err:empty{display:none}
+.ok{margin:0;padding:14px 16px;background:#fff;border-left:3px solid var(--or);border-radius:6px;font-size:15px}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.sec+.sec{border-top:1px solid var(--line)}
+.hd{position:relative;display:block;width:max-content;margin-inline:auto;text-align:center;overflow:hidden;padding:4px 2px 6px}
+.hd.reveal{opacity:1;transform:none;transition:none}
+.hd .ch{display:inline-block;white-space:pre;opacity:0;transform:translateY(115%) rotate(14deg) scale(.9);transform-origin:0 100%;transition:transform .9s cubic-bezier(.2,.9,.2,1) calc(var(--i)*75ms),opacity .4s ease calc(var(--i)*75ms)}
+.hd.in .ch{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hd .ch{opacity:1;transform:none;transition:none}}
+#about.sec{padding-top:clamp(40px,6vw,90px)}
+.about-c{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:clamp(20px,3vw,40px)}
+.ring{position:relative;width:min(320px,72vw);aspect-ratio:1}
+.ring-txt{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite;overflow:visible}
+.ring-txt text{font:600 22px "Inter Tight",sans-serif;letter-spacing:.06em;text-transform:uppercase;fill:var(--or)}
+.ring-img{position:absolute;inset:11%;border-radius:50%;overflow:hidden;background:#ddd}
+.ring-img img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ring-txt{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.about-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center;width:100%;max-width:1000px;text-align:left}
+.about-c .lead{margin:0;max-width:none;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
+@media(max-width:760px){.about-row{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.about-c .facts{width:100%;margin-top:28px;gap:20px}
+.about-c .facts p{font-size:14px}
+@media(max-width:600px){.about-c .facts{grid-template-columns:1fr}}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;align-items:start}
+ .split,.ct{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .intro{grid-template-columns:1fr}
+ .portrait{aspect-ratio:4/5;max-width:360px}
+ .facts{grid-template-columns:1fr}
+ .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .meta span:last-child{margin-left:0}
+ .links>a[data-nav=home]{display:none}
+ .contact{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="mark" href="#top">designedby<b>alan</b></a>
+ <div class="links">
+  <a href="#about" data-nav="about">About</a><a href="#work" data-nav="work">Work</a><a class="cta" href="#contact" data-nav="contact">Contact</a></div>
+</div></nav>
+
+<div class="view" data-view="home">
+<section id="about" class="wrap band sec">
+ <div class="about-c">
+  <div class="about-row">
+  <div class="ring reveal pop">
+   <svg class="ring-txt" viewBox="0 0 500 500" aria-hidden="true">
+    <defs><path id="circ" d="M250,250 m-222,0 a222,222 0 1,1 444,0 a222,222 0 1,1 -444,0"/></defs>
+    <text><textPath href="#circ" textLength="1390" lengthAdjust="spacing">Design for a better tomorrow ✦ Design for a better tomorrow ✦ Design for a better tomorrow ✦</textPath></text>
+   </svg>
+   <div class="ring-img"><img src="img/alan.jpg" alt="Portrait of Alan" width="549" height="806"></div>
+  </div>
+  <div class="about-txt reveal slide-r" style="--d:.2s">
+  <p class="lead"><span class="sr">“I design for a better tomorrow.” </span>Hello there! My name is Alan, and I am a Visual Designer from San Francisco who collaborates with local businesses and non-profit organizations.</p>
+  <div class="facts">
+   <div><div class="lbl">Focus</div><p>Brand Identity, Print Campaigns and Social Media Marketing</p></div>
+   <div><div class="lbl">Approach</div><p>Creating tangible impact by designing meaningful and accessible experiences.</p></div>
+   <div><div class="lbl">Tools</div><p>Adobe Suite, Figma, HTML/CSS, Claude</p></div>
+  </div>
+  </div>
+  </div>
+
+ </div>
+</section>
+
+<section id="work" class="wrap band sec">
+ <h2 class="ptitle-h hd reveal">Work</h2>
+ <div class="thumbs" id="idx" style="margin-top:clamp(28px,4vw,48px)"></div>
+</section>
+
+<section id="contact" class="wrap band sec">
+ <h2 class="ptitle-h hd reveal">Contact</h2>
+ <div class="contact-grid">
+  <div>
+   <p class="lead">Have a project in mind? Tell me a bit about what you need and I'll get back to you.</p>
+  </div>
+  <form id="cform" class="cform" novalidate>
+   <div class="row2">
+    <label>Name<input id="c-name" name="name" autocomplete="name" required></label>
+    <label>Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
+   </div>
+   <label><span>Organization <span class="opt">(optional)</span></span><input id="c-org" name="org" autocomplete="organization"></label>
+   <fieldset><legend>What do you need?</legend>
+    <div class="chips">
+     <label><input type="checkbox" name="need" value="Brand identity"><span>Brand identity</span></label>
+     <label><input type="checkbox" name="need" value="Print campaign"><span>Print campaign</span></label>
+     <label><input type="checkbox" name="need" value="Social media"><span>Social media</span></label>
+     <label><input type="checkbox" name="need" value="Something else"><span>Something else</span></label>
+    </div>
+   </fieldset>
+   <label>Message<textarea id="c-msg" name="message" rows="6" required></textarea></label>
+   <p class="err" id="c-err" role="alert"></p>
+   <button type="submit">Send message</button>
+   <p class="ok" id="c-ok" role="status" hidden></p>
+  </form>
+ </div>
+</section>
+</div>
+
+
+
+
+
+
+
+<main id="projects"></main>
+
+<footer><div class="wrap">
+ <div class="contact">
+  <div><span class="lbl">Email</span><a href="mailto:designedbyalan@gmail.com">designedbyalan@gmail.com</a></div>
+  <div><span class="lbl">Social</span>designedbyalan</div>
+  <div><span class="lbl">Location</span>San Francisco, CA</div>
+ </div>
+ <div class="fine"><span>© 2026 designedbyalan</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+
+<script>
+{
+const P=[
+{id:'capital',title:'Capital One',tag:'Banking done right!',img:'capital',
+ about:'For over 30 years Capital One has provided millions of customers with financial tools across the world. The banking space has changed since then and Capital One is now looking for a new refreshed look for the new generation of customers.',
+ brief:'Banking has changed and Capital One wants a new refreshed look for a new generation of customers.',
+ idea:'Keep the trust of our current customers, create a new warm, welcoming and innovative brand.',
+ think:'Before we started sketching we mapped what the brand stood for and who it was currently competing with.',
+ steps:[['Brand Audit','From online presence to bank branches it all matters.'],['Competitor Survey','Most banks lean green, blue or red giving us an opening for a warm color palette.'],['Audience','A focus on a younger, digital first customer that wants a friendly bank.']],
+ attrs:[['Warmth','Capital Orange feels warm and human. Not corporate.'],['Trust','Steady shapes and angles, banking done right.'],['Movement','Banking that moves with you.'],['Innovation','Banking done different.']],
+ palette:'The color palette combines an energetic orange with a warm orange that evokes an energetic, bold and impactful look. The new color energizes Capital One’s old legacy into its new fresh, energetic modern identity.',
+ font:'Area',fontStack:'"Inter Tight",sans-serif',
+ type:'Area is a sans-serif typeface designed with clarity and versatility in mind. This makes it the perfect typeface for both digital and print environments. The Capital identity focuses on three specific weights (Regular, Bold, Extra Black). Italics can also be used to create interest.',
+ sw:[['Capital Orange','235, 145, 36','6, 50, 100, 0','EB9124'],['Capital White','244, 249, 250','0, 0, 0, 0','F4F9FA',1],['Capital Warm Orange','242, 169, 74','3, 37, 82, 0','F2A94A'],['Capital Black','0, 12, 2','75, 62, 70, 84','000C02']],
+ gallery:[['capital-merch','Capital branded sweatshirt, bottles, tees and app icon'],['capital-social.webp','Capital social media posts on phones']],
+ outcome:'Capital One became Capital: a new warm, confident brand that has been rebuilt for a new, younger customer base, with bold branding and warm colors setting it apart from other banks. The system works across digital, print and social media!',
+ reflect:'This project taught me how to reimagine a legacy brand and modernize it for a new generation without losing the trust behind it. Testing different color palettes, type styles and layouts to find something unique from the rest of the competitors!',
+ endImg:'capital-ads',sideImg:'capital-cards',sketch:'capital-sketches'},
+{id:'redwood',title:'Redwood Trading Post',tag:'Rooted In Legacy',img:'redwood',
+ about:'Redwood Trading Post was slowly being left behind due to competitors having a bigger online presence and a more recognizable brand.',
+ brief:'Outdoor gear has become more trendy, competitors have been taking a larger part of the market, and Redwood Trading Post wants a change of look.',
+ idea:'Keep the legacy and create a new brand that stands out from other competitors!',
+ think:'The project started with a website redesign, but a whole rebrand was needed to reach the right audience and compete with other retailers.',
+ steps:[['Brand Audit','Researched top Redwood Trading Post competitors.'],['Competitor Survey','Most outdoor stores lean green, giving us an opening for other warm outdoor styles.'],['Audience','A focus on new outdoors families and adults.']],
+ attrs:[['Warmth','Warm tones from the outdoors.'],['Legacy','Following what we know and what keeps us different.'],['Outdoors','Mountains represent who we are.']],
+ palette:'Rust and gold inspired by the mountains. Warm, welcoming colors that stand out for new consumers.',
+ font:'Proxima Nova',fontStack:'"Inter Tight",sans-serif',
+ type:'Proxima Nova is a sans-serif typeface designed with clarity and versatility in mind. This makes it the perfect typeface for both digital and print environments.',
+ sw:[['Redwood Rust','178, 79, 49','0, 56, 72, 30','B24F31'],['Redwood Gold','234, 174, 59','0, 26, 75, 8','EAAE3B'],['Redwood Black','0, 0, 0','0, 0, 0, 100','000000'],['Redwood White','250, 250, 250','0, 0, 0, 0','FAFAFA',1]],
+ gallery:[['redwood-merch','Redwood tote, hang tag, cap and enamel mug'],['redwood-banner','Redwood banner hanging outside the store']],
+ outcome:'The result was a new, fresh, strong identity of who Redwood Trading Post is, giving it an actual online presence that will make it different from the competitors.',
+ reflect:'I learned that there is a beauty to legacy brands, and “modern” is not always the right choice. Staying closer to the roots of the company is a better option than completely going away from it.',
+ endImg:'redwood-tote',sideImg:'redwood-tag',sketch:'redwood-wireframes'},
+{id:'climate',title:'Design for a New Climate',tag:'Designing for change.',img:'climate',
+ about:'Design for a New Climate is an annual design event about where our climate is heading and how designers can make an impact with meaningful design.',
+ brief:'I was given the project to create a poster for Design for a New Climate. As the project expanded we created a brand experience that can be used every year for the main event.',
+ idea:'A dark visual identity to create urgency for our current climate if we don’t change what we are doing now.',
+ think:'Before we started sketching we mapped what the brand stood for and who it was currently competing with.',
+ steps:[['Brand Audit','Looked at everyone, not just designers in San Francisco.'],['Competitor Survey','Looked at other events about climate and design, finding a gap in the market for Design for a New Climate.'],['Audience','A focus on designers that are interested in climate change.']],
+ attrs:[['Moody','Dark moody world that needs a change.'],['Urgent','A heavy typeface that demands attention.'],['Welcoming','Designed for everyone, not just locals.'],['Systematized','A logo that can be used in a system every year.']],
+ palette:'Deep greens and bright yellows create an urgent tone and a warning about the current state of our climate. The yellow cuts through the darkness of the deep greens.',
+ font:'Proxima Nova',fontStack:'"Inter Tight",sans-serif',
+ type:'Proxima Nova is a sans-serif typeface designed with clarity and versatility in mind. This makes it the perfect typeface for both digital and print environments.',
+ sw:[['Climate Yellow','218, 161, 18','0, 28, 85, 8','DAA112'],['Climate Green','11, 76, 82','87, 7, 0, 68','0B4C52'],['Climate Dark','0, 29, 33','100, 26, 0, 85','001D21'],['Climate White','250, 250, 250','0, 0, 0, 0','FAFAFA',1]],
+ gallery:[['climate-poster','Design for a New Climate poster in a subway station'],['climate-merch','Lanyards, cap, tote and tees for the event']],
+ outcome:'The outcome was a dark visual intensity that expresses where our climate is heading if we don’t change now, creating urgency and impact.',
+ reflect:'I learned that sometimes a poster is not enough; people want a brand they can represent and be proud of. Creating an identity is just as important as the event itself!',
+ endImg:'climate-kiosk',sideImg:'climate-phones',sketch:'climate-sketches'}
+];
+const lum=h=>{const n=parseInt(h,16);return(0.299*(n>>16)+0.587*(n>>8&255)+0.114*(n&255))/255};
+const img=(s,a,cls='')=>`<img class="${cls}" src="img/${s.includes('.')?s:s+'.jpg'}" alt="${a}" loading="lazy">`;
+document.getElementById('idx').innerHTML=P.map((p,i)=>`<a class="thumb reveal" style="--d:${(i*0.15).toFixed(2)}s" href="#${p.id}"><div class="im">${img(p.sideImg,p.title)}</div><div class="tt"><span>0${i+1} · Rebrand</span><b>${p.title}</b></div></a>`).join('');
+document.getElementById('projects').innerHTML=P.map((p,i)=>`
+<article class="view" data-view="${p.id}" hidden>
+ <div class="wrap crumb"><a href="#work">← All work</a><span>${String(i+1).padStart(2,"0")} / 03</span></div>
+ <div class="cover reveal kb">${img(p.img+'-hero',p.title+' brand shown in context')}</div>
+ <div class="wrap ptitle">
+  <h2 class="reveal" style="--d:.15s">${p.title}</h2>
+  <div class="meta reveal drawline" style="--d:.35s"><span>Brand Identity</span><span>Role / Brand Designer</span><span>2026</span></div>
+ </div>
+ <section class="band wrap split">
+  <div class="copy reveal from-l">
+   <h3>${p.tag}</h3>
+   <h4>About</h4><p>${p.about}</p>
+   <h4>Brief</h4><p>${p.brief}</p>
+   <h4>Idea</h4><p>${p.idea}</p>
+   <div class="role">Role / Designer<br>Rebrand, Flyers, Banners, Social Media<br>Spring 2026</div>
+  </div>
+  <div class="media reveal wipe" style="--d:.15s">${img(p.sideImg,p.title+' mockup')}</div>
+ </section>
+ <section class="band wrap split top" style="padding-top:0">
+  <div class="copy">
+   <h3 class="reveal from-l">Creative Thinking</h3>
+   <p class="reveal from-l" style="--d:.1s">${p.think}</p>
+   <div class="steps">${p.steps.map((s,j)=>`<div class="reveal" style="--d:${(0.2+j*0.15).toFixed(2)}s"><h4>0${j+1} ${s[0]}</h4><p>${s[1]}</p></div>`).join('')}</div>
+  </div>
+  <div class="media reveal wipe" style="--d:.2s">${img(p.sketch,p.title+' early sketches and research')}</div>
+ </section>
+ <section>
+  <div class="wrap"><div class="lbl reveal from-l" style="font-size:15px">Logo</div></div>
+  <div class="logo wrap"><img class="reveal zoom" src="img/${p.id}-logo.png" alt="${p.title} logo" loading="lazy"></div>
+  <div class="attrs"><div class="wrap">${p.attrs.map((a,j)=>`<div class="reveal" style="--d:${(j*0.12).toFixed(2)}s"><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div></div>
+ </section>
+ <section class="band">
+  <div class="wrap ct">
+   <div class="copy reveal from-l">
+    <h3>Color and Type</h3>
+    <h4 style="margin-top:20px">Color Palette</h4><p>${p.palette}</p>
+    <h4>Typography</h4><p>${p.type}</p>
+   </div>
+   <div class="spec reveal slide-r" style="--d:.15s">
+    <div class="fname">${p.font}</div>
+    <div class="glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>123456789</div>
+   </div>
+  </div>
+  <div class="swatches" style="margin-top:clamp(32px,4vw,56px)">${p.sw.map((s,j)=>`<div class="sw rise reveal${s[4]?' light':''}" style="--d:${(j*0.12).toFixed(2)}s;background:#${s[3]};color:${lum(s[3])>.55?'#222':'#fff'}"><b>${s[0]}</b>RGB: ${s[1]}<br>CMYK: ${s[2]}<br>HEX: ${s[3]}</div>`).join('')}</div>
+ </section>
+ <section class="wrap gallery">${p.gallery.map(g=>`<div class="reveal wipe">${img(g[0],g[1])}</div>`).join('')}</section>
+ <section class="band wrap split">
+  <div class="copy reveal from-l">
+   <h3>Outcome &amp; Reflection</h3>
+   <h4 style="margin-top:20px">Outcome</h4><p>${p.outcome}</p>
+   <h4>Reflection</h4><p>${p.reflect}</p>
+  </div>
+  <div class="media reveal wipe" style="--d:.15s">${img(p.endImg,p.title+' final application')}</div>
+ </section>
+ <a class="next" href="#${P[(i+1)%P.length].id}"><div class="wrap"><span>Next project</span><b>${P[(i+1)%P.length].title} →</b></div></a>
+</article>`).join('');
+const views=[...document.querySelectorAll('.view')];
+const route=()=>{
+ const h=location.hash.slice(1);
+ const name=views.some(v=>v.dataset.view===h)?h:'home';
+ views.forEach(v=>v.hidden=v.dataset.view!==name);
+ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav==='work'&&P.some(p=>p.id===name)));
+ const proj=P.find(p=>p.id===name);
+ document.title=proj?proj.title+' · designed by alan':'designed by alan';
+ const tgt=h&&name==='home'?document.getElementById(h):null;
+ if(tgt)tgt.scrollIntoView();else window.scrollTo(0,0);
+ document.querySelectorAll('.view:not([hidden]) .reveal').forEach(el=>el.classList.remove('in'));
+ document.activeElement&&document.activeElement.blur();
+};
+window.addEventListener('hashchange',route);
+document.querySelectorAll('.hd').forEach(h=>{const t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=[...t].map((c,i)=>`<span class="ch" aria-hidden="true" style="--i:${i}">${c}</span>`).join('');h.classList.remove('reveal')});
+const hio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.6});
+document.querySelectorAll('.hd').forEach(h=>hio.observe(h));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.sec').forEach(x=>spy.observe(x));
+const f=document.getElementById('cform'),err=document.getElementById('c-err'),ok=document.getElementById('c-ok');
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const bad=[];
+ [['c-name','your name'],['c-email','a valid email'],['c-msg','a message']].forEach(([id,l])=>{
+  const el=document.getElementById(id);const fail=!v(id)||(id==='c-email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(id)));
+  el.classList.toggle('bad',fail);if(fail)bad.push(l)});
+ if(bad.length){err.textContent='Please add '+bad.join(', ')+'.';ok.hidden=true;return}
+ err.textContent='';
+ const needs=[...f.querySelectorAll('input[name=need]:checked')].map(c=>c.value).join(', ');
+ const body=`Name: ${v('c-name')}\nEmail: ${v('c-email')}\n${v('c-org')?'Organization: '+v('c-org')+'\n':''}${needs?'Looking for: '+needs+'\n':''}\n${v('c-msg')}`;
+ const href='mailto:designedbyalan@gmail.com?subject='+encodeURIComponent('New project inquiry from '+v('c-name'))+'&body='+encodeURIComponent(body);
+ ok.hidden=false;
+ ok.innerHTML='Thanks! Your email app should open with the message ready to send. If it doesn\'t, email me directly at <a href="mailto:designedbyalan@gmail.com">designedbyalan@gmail.com</a>.';
+ location.href=href;
+});
+route();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.view:not([hidden]) .reveal:not(.in)').forEach(el=>io.observe(el));
+watch();window.addEventListener('hashchange',watch);
+}
+</script>
+</body>
+</html>
